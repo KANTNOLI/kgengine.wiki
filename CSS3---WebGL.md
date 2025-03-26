@@ -1,3 +1,5 @@
+Soon description 
+
 ``` typescript
 import Engine from "kgengine/engine";
 import Cameras from "kgengine/cameras";
@@ -40,19 +42,11 @@ let css3Object1 = Snippets.CreateCSS3(
   }
 );
 
-let cumHelper = Shaders.CamerasCuttingHelper(
+let cameraHelper = Shaders.CamerasCuttingHelper(
   css3Object1,
   camera,
   sceneGL.scene
 );
-
-// let cumHelper2 = CamerasCuttingHelper(
-//   css3Object1,
-//   camera,
-//   sceneGL.scene,
-//   false,
-//   1
-// );
 
 let model = new OtherScripts.CreateModel(
   "./KGEngine/Models/default.glb",
@@ -68,15 +62,14 @@ let model = new OtherScripts.CreateModel(
   {}
 );
 
-model.shaderCreate(cumHelper);
-
+model.shaderCreate(cameraHelper);
 model.addToScene(sceneGL.scene);
 
 document.body.appendChild(renderCSS.domElement);
 
 const animate = () => {
-  cumHelper = Shaders.UpdateCamCutHelper(
-    cumHelper.object,
+  cameraHelper = Shaders.UpdateCamCutHelper(
+    cameraHelper.object,
     css3Object1,
     camera,
     sceneGL.scene,
@@ -84,7 +77,7 @@ const animate = () => {
     50
   );
 
-  model.shaderUpdate(cumHelper.Coords);
+  model.shaderUpdate(cameraHelper.Coords);
 
   controls.update();
   rendererGL.render(sceneGL.scene, camera);
