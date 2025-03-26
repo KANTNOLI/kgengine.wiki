@@ -1,27 +1,23 @@
-import { DefaultCameraSettings } from "./Engine/Cameras/DefaultCameraSettings.js";
-import { CreateScene } from "./Engine/OtherScripts/CreateScene.js";
-import { WebGLEngine } from "./Engine/VisualEngineConfigs/WebGLEngine.js";
-import { CSS3DEngine } from "./Engine/VisualEngineConfigs/CSS3DEngine.js";
-import { OrbitControll } from "./Engine/PlayerActions/OrbitControll.js";
-import {
-  CamerasCuttingHelper,
-  UpdateCamCutHelper,
-} from "./Engine/Shaders/Tools/CamerasCuttingHelper.js";
-import { CreateModel } from "./Engine/OtherScripts/CreateModel.js";
-import { DirectionalLightCfg } from "./Engine/Lighting/DirectionalLightCfg.js";
-import CreateCSS3 from "./Engine/Objects/Snippets/CreateCSS3.js";
+``` typescript
+import Engine from "kgengine/engine";
+import Cameras from "kgengine/cameras";
+import OtherScripts from "kgengine/otherScripts";
+import Action from "kgengine/playerActions";
+import Shaders from "kgengine/shaders";
+import Lighting from "kgengine/lighting";
+import { Snippets } from "kgengine/objects";
 
 // Создаем сцену для размещения CSS и GL
-const sceneGL = new CreateScene();
-const sceneCSS = new CreateScene();
+const sceneGL = new OtherScripts.CreateScene();
+const sceneCSS = new OtherScripts.CreateScene();
 // Удаление фона чтобы не перекрывало
 sceneGL.scene.background = null;
 
-DirectionalLightCfg(sceneGL.scene);
+Lighting.DirectionalLightCfg(sceneGL.scene);
 
 // Тоже самое, что и со сценами
-const rendererGL = WebGLEngine();
-const renderCSS = CSS3DEngine();
+const rendererGL = Engine.WebGLEngine();
+const renderCSS = Engine.CSS3DEngine();
 // Положение сцен, чтобы модели перерисовывали HTML
 renderCSS.domElement.appendChild(rendererGL.domElement);
 
@@ -31,23 +27,23 @@ rendererGL.setClearColor(0x000000, 0);
 // Создание фона для сцены без перерисовки
 renderCSS.domElement.style.backgroundColor = "grey";
 
-const camera = DefaultCameraSettings({ x: 0, y: 1, z: 5 });
-const controlls = OrbitControll(rendererGL, camera);
+const camera = Cameras.DefaultCameraSettings({ x: 0, y: 1, z: 5 });
+const controls = Action.OrbitControl(rendererGL, camera);
 
-let css3Object1 = CreateCSS3(
+let css3Object1 = Snippets.CreateCSS3(
   sceneGL.scene,
   sceneCSS.scene,
-  { x: 0, y: 0, z: 0},
+  { x: 0, y: 0, z: 0 },
   {
     height: 720,
     width: 1280,
   }
 );
 
-let cumHelper = CamerasCuttingHelper(
+let cumHelper = Shaders.CamerasCuttingHelper(
   css3Object1,
   camera,
-  sceneGL.scene,
+  sceneGL.scene
 );
 
 // let cumHelper2 = CamerasCuttingHelper(
@@ -58,7 +54,7 @@ let cumHelper = CamerasCuttingHelper(
 //   1
 // );
 
-let model = new CreateModel(
+let model = new OtherScripts.CreateModel(
   "./KGEngine/Models/default.glb",
   {
     posX: 0,
@@ -72,14 +68,14 @@ let model = new CreateModel(
   {}
 );
 
-model.shaderCreate(cumHelper)
+model.shaderCreate(cumHelper);
 
 model.addToScene(sceneGL.scene);
 
 document.body.appendChild(renderCSS.domElement);
 
 const animate = () => {
-  cumHelper = UpdateCamCutHelper(
+  cumHelper = Shaders.UpdateCamCutHelper(
     cumHelper.object,
     css3Object1,
     camera,
@@ -90,7 +86,7 @@ const animate = () => {
 
   model.shaderUpdate(cumHelper.Coords);
 
-  controlls.update();
+  controls.update();
   rendererGL.render(sceneGL.scene, camera);
   renderCSS.render(sceneCSS.scene, camera);
 
@@ -98,3 +94,5 @@ const animate = () => {
 };
 
 animate();
+```
+link soon...
